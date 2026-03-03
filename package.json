@@ -1,0 +1,65 @@
+{
+  "name": "faaah-terminal",
+  "displayName": "Faaah Terminal",
+  "publisher": "SatyamShivhare",
+  "icon": "icon.jpg",
+  "description": "Plays a faaahh sound when wrong commands are executed in the terminal",
+  "version": "0.0.2",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/radhakrishna/faaah-terminal"
+  },
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": [
+      {
+        "title": "Faaah Terminal",
+        "properties": {
+          "faaahTerminal.soundEffect": {
+            "type": "string",
+            "enum": [
+              "faaahh",
+              "discord_ping",
+              "fart",
+              "mario_power_down",
+              "minecraft_damage_sound",
+              "oh_noooo",
+              "vine_doom",
+              "windows_xp_error",
+              "wow"
+            ],
+            "default": "faaahh",
+            "description": "Choose which sound effect plays when a command fails"
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.70.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
